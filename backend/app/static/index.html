@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f4ee" />
+    <meta name="description" content="Search public GitHub repositories and explore open-source projects." />
+    <title>Repo Atlas | Open-source, easier to explore</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css?v=4" />
+    <script src="/app.js?v=4" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Repo Atlas home">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>repo<span class="brand-light">atlas</span></span>
+      </a>
+      <div class="topbar-note"><span class="live-dot" id="service-dot"></span><span id="service-label">Connecting to GitHub</span></div>
+      <a class="about-link" href="#about">About this project <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow"><span>OPEN-SOURCE DISCOVERY</span><span class="eyebrow-line"></span></p>
+        <h1 id="page-title">Find your next<br /><em>building block.</em></h1>
+        <p class="intro-copy">Describe what you need. Find public GitHub projects, compare them, and explore their code.</p>
+
+        <form class="search-form" id="search-form" role="search">
+          <label class="visually-hidden" for="query">Search GitHub repositories</label>
+          <span class="search-glyph" aria-hidden="true">⌕</span>
+          <input id="query" name="q" type="search" placeholder="Try “web framework” or “image processing”" autocomplete="off" />
+          <button class="search-button" type="submit">Find projects <span aria-hidden="true">→</span></button>
+        </form>
+        <div class="example-queries"><span>TRY</span><button type="button" data-query="web framework">web framework</button><button type="button" data-query="command line">command line</button><button type="button" data-query="machine learning">machine learning</button></div>
+      </section>
+
+      <section class="explorer" aria-label="Repository search results">
+        <aside class="filters" aria-label="Search filters">
+          <div class="filter-heading"><span>REFINE</span><button type="button" id="clear-filters">Reset</button></div>
+          <label class="field-label" for="language">Language</label>
+          <input id="language" type="text" maxlength="100" placeholder="e.g. Python" />
+          <label class="field-label" for="license">License</label>
+          <input id="license" type="text" maxlength="80" placeholder="e.g. MIT" />
+          <label class="field-label" for="min-stars">Minimum stars</label>
+          <input id="min-stars" type="number" min="0" placeholder="Any number" />
+          <label class="field-label" for="max-stars">Maximum stars</label>
+          <input id="max-stars" type="number" min="0" placeholder="Any number" />
+          <label class="field-label" for="topic">Topic</label>
+          <input id="topic" type="text" maxlength="100" placeholder="e.g. machine-learning" />
+          <label class="check-row"><input id="include-archived" type="checkbox" /><span>Include archived projects</span></label>
+          <div class="filter-note"><span class="note-mark">i</span><p>Live repository search is provided by GitHub. It does not search source code across every repository.</p></div>
+        </aside>
+
+        <div class="results-area">
+          <div class="results-toolbar">
+            <div><p class="section-kicker">PROJECTS</p><h2 id="results-title">Popular projects</h2></div>
+            <label class="sort-control"><span>Sort</span><select id="sort"><option value="relevance">Best match</option><option value="stars">Most stars</option><option value="recency">Recently updated</option></select></label>
+          </div>
+          <p class="results-caption" id="results-caption" aria-live="polite">Searching public GitHub repositories</p>
+          <div id="results" class="results-list" aria-live="polite" aria-busy="false"></div>
+          <div class="pagination"><span id="page-note"></span><button type="button" id="next-page" disabled>More projects <span aria-hidden="true">→</span></button></div>
+        </div>
+      </section>
+
+      <section class="about-band" id="about">
+        <div class="about-number">01</div>
+        <div><p class="section-kicker">WHAT IS REPO ATLAS?</p><h2>A calmer way to find<br />your next building block.</h2></div>
+        <p class="about-copy">Repo Atlas searches GitHub's live repository metadata, including names, descriptions, topics, and READMEs. Search results are not a global search of source files. Open projects on GitHub to browse their code; locally indexed projects can also show additional details here.</p>
+        <div class="about-foot">SEARCH BY DESCRIPTION <span>·</span> FILTER BY LANGUAGE <span>·</span> EXPLORE THE CODEBASE</div>
+      </section>
+    </main>
+
+    <footer class="footer"><a class="brand footer-brand" href="/"><span class="brand-mark" aria-hidden="true">R</span><span>repo<span class="brand-light">atlas</span></span></a><span>Built for curious builders.</span><a href="/docs">API documentation <span aria-hidden="true">↗</span></a></footer>
+
+    <dialog id="detail-dialog" aria-labelledby="detail-title">
+      <div class="dialog-top"><span class="section-kicker">REPOSITORY FIELD NOTES</span><button type="button" class="icon-button" id="close-dialog" aria-label="Close details">×</button></div>
+      <div id="detail-content"></div>
+    </dialog>
+    <output class="toast" id="toast" aria-live="polite"></output>
+  </body>
+</html>
